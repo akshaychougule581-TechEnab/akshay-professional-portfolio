@@ -1,13 +1,617 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SaaS Fieldwork</title><meta name="description" content="Hands-on SaaS training for implementation, integration, and support."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="landing.css?v=industrial-ai-essentials-1"><link rel="stylesheet" href="academy-learning.css?v=industrial-ai-essentials-1"><link rel="stylesheet" href="mode-switch.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akshay Chougule | Technical Enablement Portfolio</title>
+  <meta name="description" content="Case studies and interactive samples by Akshay Chougule in technical enablement, customer education, and learning design for SaaS and industrial data platforms.">
+  <style>
+    :root {
+      /* Apple Pro Dark Theme Palette */
+      --bg-base: #000000;
+      --bg-surface: #1d1d1f;
+      --bg-surface-elevated: #2d2d2f;
+      
+      --accent-primary: #2997ff; /* Apple Blue */
+      --accent-hover: #0071e3;
+      
+      --text-main: #f5f5f7;
+      --text-muted: #86868b;
+      --text-sub: #6e6e73;
+      
+      --border-color: #424245;
+      
+      /* System fonts (defaults to SF Pro on Apple devices) */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SF Mono", "Menlo", "Monaco", "Courier New", monospace;
+      
+      --transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.47059;
+      letter-spacing: -0.022em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: var(--accent-primary); text-decoration: none; transition: var(--transition); }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Apple-style Global Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      height: 48px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-content { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .logo { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; color: var(--text-main); display: flex; align-items: center; opacity: 0.9; }
+    .nav-links { display: flex; gap: 32px; font-size: 12px; }
+    .nav-links a { color: var(--text-main); opacity: 0.8; text-decoration: none; }
+    .nav-links a:hover { opacity: 1; }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--text-main); color: var(--bg-base);
+      font-weight: 600; padding: 12px 24px; border-radius: 980px;
+      font-size: 14px; transition: var(--transition); border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: #ffffff; transform: scale(1.02); text-decoration: none; }
+    
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; color: var(--text-main);
+      font-weight: 400; padding: 12px 24px; border-radius: 980px;
+      font-size: 14px; transition: var(--transition); border: 1px solid var(--text-main);
+    }
+    .btn-secondary:hover { background: var(--text-main); color: var(--bg-base); }
+
+    /* Hero Section */
+    .hero { padding: 120px 0 80px; text-align: center; }
+    .hero-pretitle {
+      font-size: 14px; font-weight: 600; color: #ff6b00; /* Subtle pop of color */
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; display: block;
+    }
+    .hero h1 { 
+      font-size: 64px; font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; 
+      margin-bottom: 24px; max-width: 900px; margin-inline: auto;
+    }
+    .hero h1 span.gradient { background: linear-gradient(90deg, #fff, #86868b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-bio { font-size: 21px; color: var(--text-muted); max-width: 800px; margin: 0 auto 40px; line-height: 1.5; font-weight: 400; letter-spacing: 0.011em; }
+    
+    .hero-contacts {
+      display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 48px;
+      justify-content: center; font-size: 14px; color: var(--text-muted); font-weight: 500;
+    }
+    .hero-contacts a { color: var(--text-main); }
+    .hero-contacts a:hover { color: var(--accent-primary); }
+
+    .hero-actions { display: flex; gap: 16px; justify-content: center; margin-bottom: 60px; }
+    
+    /* Tech Stack Banner */
+    .tech-stack-banner {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center;
+      padding-top: 40px;
+    }
+    .tech-label { font-size: 12px; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; width: 100%; text-align: center; margin-bottom: 8px; }
+    .tech-pill {
+      background: var(--bg-surface);
+      padding: 8px 16px; border-radius: 980px; font-size: 14px; font-weight: 500; color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .tech-pill.highlight-pill { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin: 0 0 120px; }
+    .stat-card {
+      background: var(--bg-surface); padding: 40px 32px; border-radius: 24px; text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .stat-card:hover { transform: scale(1.02); }
+    .stat-val { font-size: 48px; font-weight: 600; color: var(--text-main); line-height: 1.1; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .stat-label { font-size: 16px; color: var(--text-muted); font-weight: 500; line-height: 1.3; }
+    .stat-card:nth-child(2) .stat-val { background: linear-gradient(90deg, #ff9345, #ff318c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-card:nth-child(3) .stat-val { background: linear-gradient(90deg, #2997ff, #14ffca); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* Section Headers */
+    .section-header { margin-bottom: 56px; text-align: center; }
+    .section-title { font-size: 48px; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 16px; line-height: 1.1; }
+    .section-subtitle { font-size: 21px; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.4; }
+    .nda-footnote { display: block; margin-top: 16px; font-size: 12px; color: var(--text-sub); }
+
+    /* Segmented Control (Tabs) */
+    .tabs-container { margin-bottom: 120px; }
+    .tabs-header { 
+      display: flex; justify-content: center; gap: 4px; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 4px; border-radius: 98px; 
+      margin: 0 auto 56px; max-width: max-content;
+    }
+    .tab-btn {
+      background: transparent; border: none; padding: 10px 24px;
+      font-family: var(--font-sans); font-size: 14px; font-weight: 500;
+      color: var(--text-muted); cursor: pointer; transition: var(--transition);
+      border-radius: 98px; white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active { background: #424245; color: var(--text-main); }
+
+    .tab-content { display: none; animation: fade 0.4s ease forwards; opacity: 0; }
+    .tab-content.active { display: block; }
+    @keyframes fade { to { opacity: 1; } }
+
+    /* Case Study Layout */
+    .cs-main { background: var(--bg-surface); padding: 64px; border-radius: 32px; margin-bottom: 32px; }
+    .cs-title { font-size: 32px; font-weight: 600; margin-bottom: 16px; color: #fff; letter-spacing: -0.02em; line-height: 1.1; text-align: center; }
+    .cs-desc { color: var(--text-muted); font-size: 19px; margin-bottom: 48px; line-height: 1.5; text-align: center; max-width: 700px; margin-inline: auto; }
+    
+    .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 32px 0; margin-bottom: 48px; }
+    .meta-label { font-size: 12px; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; font-weight: 600; }
+    .meta-value { font-size: 16px; font-weight: 500; color: var(--text-main); }
+    @media (max-width: 768px) { .meta-grid { grid-template-columns: 1fr 1fr; } }
+
+    .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+    @media (max-width: 768px) { .content-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+    h4.block-title { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 16px; letter-spacing: -0.01em; }
+    p.block-text { color: var(--text-muted); margin-bottom: 24px; font-size: 16px; line-height: 1.6; }
+    ul.block-list { color: var(--text-muted); font-size: 16px; line-height: 1.8; padding-left: 20px; }
+    
+    /* Interactive Artifacts */
+    .artifact-box { 
+      background: var(--bg-base); border-radius: 24px; padding: 40px; margin: 40px 0;
+      border: 1px solid var(--border-color);
+    }
+    .artifact-header { 
+      font-size: 12px; color: var(--text-sub); font-weight: 600;
+      border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 32px; 
+      display: flex; justify-content: space-between; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    
+    /* Diagram Tiers */
+    .tier-stack { display: flex; flex-direction: column; gap: 16px; }
+    .tier {
+      background: var(--bg-surface); padding: 24px; border-radius: 16px; cursor: default; transition: var(--transition);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .tier:hover { background: var(--bg-surface-elevated); transform: scale(1.01); }
+    .tier-content { display: flex; flex-direction: column; gap: 6px; }
+    .tier-title { font-weight: 600; font-size: 18px; color: #fff; letter-spacing: -0.01em; }
+    .tier-desc { font-size: 14px; color: var(--text-muted); }
+    .tier-tag { 
+      font-size: 12px; padding: 6px 12px; border-radius: 980px; 
+      background: var(--border-color); color: var(--text-main); font-weight: 500;
+    }
+    
+    /* Tables */
+    .table-wrapper { overflow-x: auto; border-radius: 16px; background: var(--bg-surface); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th { background: var(--bg-surface-elevated); color: #fff; padding: 16px 20px; font-weight: 600; border-bottom: 1px solid var(--border-color); }
+    td { padding: 16px 20px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
+    tr:last-child td { border-bottom: none; }
+    code { font-family: var(--font-mono); font-size: 13px; background: var(--border-color); color: var(--text-main); padding: 2px 6px; border-radius: 6px; }
+    
+    /* Assessment Box */
+    .assessment-box { 
+      background: var(--bg-surface-elevated); border-radius: 24px; padding: 40px; text-align: center;
+    }
+    .assessment-box h5 { color: #fff; font-size: 21px; margin-bottom: 16px; font-weight: 600; }
+    .assessment-box p { font-size: 16px; color: var(--text-muted); margin-bottom: 16px; max-width: 700px; margin-inline: auto; }
+    .assessment-box p.feedback { color: var(--accent-primary); font-weight: 500; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border-color); padding: 60px 0; text-align: center; color: var(--text-sub); font-size: 12px; margin-top: 100px; }
+    footer p.bold { color: var(--text-muted); font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 40px; }
+      .cs-main { padding: 32px 24px; }
+      .artifact-box, .assessment-box { padding: 24px; }
+      .tier { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+
+    .fieldwork-case { scroll-margin-top: 72px; }
+    .fieldwork-build { margin: 0 0 32px; }
+    .fieldwork-build-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 30px; padding-left: 22px; }
+    .fieldwork-build-list li { padding: 10px 0 0 4px; border-top: 1px solid var(--border-color); }
+    .fieldwork-build-list li::marker { color: var(--accent-primary); font-weight: 600; }
+    .fieldwork-build-list h5 { color: var(--text-main); font-size: 16px; margin-bottom: 6px; }
+    .fieldwork-build-list p { color: #b6b6bd; font-size: 15px; line-height: 1.6; }
+    @media (max-width: 768px) { .fieldwork-build-list { grid-template-columns: 1fr; } }
+    .fieldwork-case .meta-grid { margin-bottom: 32px; }
+    .fieldwork-case .content-grid { margin-bottom: 24px; }
+    .fieldwork-case .artifact-box { margin-bottom: 24px; padding: clamp(16px, 4vw, 32px); }
+    .fieldwork-case .artifact-header { gap: 8px 16px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 16px; }
+    .fieldwork-case .artifact-header, .fieldwork-status { color: #b6b6bd; }
+    .fieldwork-case code { font-family: var(--font-mono); }
+    .fieldwork-console { white-space: pre-wrap; overflow-wrap: anywhere; color: #e1e9f6; background: #18181b; padding: 16px; border-radius: 12px; margin: 12px 0; }
+    .fieldwork-console code { font-size: .875rem; }
+    .fieldwork-actions { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin-top: 14px; }
+    .fieldwork-actions button:disabled { opacity: .65; cursor: default; transform: none; }
+    @media (max-width: 600px) {
+      .fieldwork-case.cs-main { padding: 22px 16px; }
+      .fieldwork-case .meta-grid { gap: 18px 12px; }
+    }
+
+    .impact-title { font-size: clamp(1.35rem, 3vw, 2rem); margin: 0 0 1rem; }
+    .impact-grid { margin: 0 0 clamp(3rem, 7vw, 6rem); }
+    .impact-grid .stat-card { display: flex; flex-direction: column-reverse; gap: .35rem; }
+    .impact-grid dd { margin: 0; }
+    .impact-grid dt { color: #bebec5; text-transform: none; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .feature-card { overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 18px; }
+    .card-visual { min-height: 10rem; }
+    .shot-card { display: grid; align-items: center; padding: .8rem; background: #dcece5; }
+    .shot-card img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+    .flow-card { display: grid; align-items: center; padding: .85rem; background: #101a27; }
+    .feature-card:last-child .flow-card { background: #271d15; }
+    .card-copy { padding: 1.25rem; }
+    .card-copy h3 { font-size: 1.25rem; line-height: 1.22; margin: .4rem 0 .6rem; }
+    .card-copy a { text-decoration: none; }
+    .card-copy a:hover { text-decoration: underline; }
+    .card-copy > p:last-child, .artifact-gallery figcaption, .case-flow figcaption, .profile-section p:not(.meta-label) { color: #c3c3ca; line-height: 1.55; }
+    .visual-flow { display: flex; gap: .7rem; align-items: stretch; justify-content: center; list-style: none; padding: 0; margin: 0; }
+    .visual-flow li { position: relative; flex: 1; display: grid; place-items: center; text-align: center; min-height: 3.4rem; padding: .4rem .25rem; font-size: .83rem; font-weight: 650; line-height: 1.25; background: #1a2b41; border: 1px solid #496685; border-radius: .45rem; color: #eef6ff; overflow-wrap: anywhere; }
+    .visual-flow li + li::before { content: ""; position: absolute; width: .7rem; height: 1px; inset: 50% auto auto -.72rem; background: #7395bb; }
+    .visual-flow.amber li { background: #3b2a1a; border-color: #9c7547; color: #fff1df; }
+    .visual-flow.amber li + li::before { background: #c29560; }
+    .artifact-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.4rem; margin: 0 0 2rem; }
+    .artifact-gallery figure, .case-flow { margin: 0; }
+    .artifact-gallery img { display: block; width: 100%; height: auto; border-radius: .55rem; border: 1px solid #56565b; }
+    .artifact-gallery a { display: block; border-radius: .55rem; cursor: zoom-in; }
+    .screenshot-dialog {
+      position: fixed;
+      inset: 0;
+      width: fit-content;
+      height: fit-content;
+      max-width: calc(100% - 2rem);
+      max-height: calc(100% - 2rem);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .screenshot-dialog::backdrop { background-color: #000d; }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (transition-behavior: allow-discrete) {
+        .screenshot-dialog {
+          opacity: 0;
+          transform: scale(.98);
+          transition: opacity 220ms ease, transform 220ms ease,
+            display 220ms allow-discrete, overlay 220ms allow-discrete;
+        }
+        .screenshot-dialog[open] { opacity: 1; transform: scale(1); }
+        .screenshot-dialog::backdrop {
+          background-color: transparent;
+          transition: background-color 220ms ease, display 220ms allow-discrete,
+            overlay 220ms allow-discrete;
+        }
+        .screenshot-dialog[open]::backdrop { background-color: #000d; }
+        @starting-style {
+          .screenshot-dialog[open] { opacity: 0; transform: scale(.98); }
+          .screenshot-dialog[open]::backdrop { background-color: transparent; }
+        }
+      }
+    }
+    .screenshot-frame { position: relative; }
+    .screenshot-frame button { font: inherit; }
+    .screenshot-dismiss { position: absolute; top: .5rem; right: .5rem; z-index: 1; color: #fff; background: #27272a; border: 1px solid #83838a; border-radius: .45rem; padding: .35rem .7rem; cursor: pointer; }
+    .screenshot-image-button { display: block; max-width: 100%; padding: 0; border: 0; background: transparent; border-radius: .55rem; cursor: zoom-out; }
+    .screenshot-image-button img { display: block; max-width: 100%; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); width: auto; height: auto; border-radius: .55rem; }
+    .artifact-gallery figcaption, .case-flow figcaption { margin-top: .6rem; font-size: .95rem; }
+    .case-flow { padding: 1rem; margin-bottom: 1.35rem; border-radius: .65rem; background: #111722; }
+    .more-work { margin-top: 3.5rem; }
+    .more-work h2 { margin-bottom: 1rem; }
+    .profile-section { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1rem, 3vw, 3rem); align-items: start; padding: 2.25rem 0; border-top: 1px solid var(--border-color); }
+    .profile-section h2, .profile-section h3 { margin: 0 0 .65rem; }
+    .profile-section p + p { margin-top: .5rem; }
+    #projects, #cdf-bootcamp, #saas-fieldwork, .tab-content, .profile-section { scroll-margin-top: 5rem; }
+    :focus-visible { outline: 2px solid #83c6ff; outline-offset: 4px; }
+    @media (max-width: 800px) {
+      .feature-grid, .profile-section { grid-template-columns: 1fr; }
+      .card-visual { min-height: 6rem; }
+      .shot-card img { max-width: 30rem; margin-inline: auto; }
+    }
+    @media (max-width: 580px) {
+      .artifact-gallery { grid-template-columns: 1fr; }
+       nav { height: auto; min-height: 48px; }
+      .nav-content { flex-wrap: wrap; height: auto; padding-block: .6rem; gap: .3rem; }
+      .nav-links { gap: .7rem; flex-wrap: wrap; }
+      .nav-links a { margin-left: 0; }
+      #projects, #cdf-bootcamp, #saas-fieldwork, .tab-content, .profile-section { scroll-margin-top: 6.5rem; }
+    }
+    .bootcamp-case h4 { margin-top: 1.5rem; }
+    .bootcamp-case .cs-desc { margin-bottom: 1.5rem; color: #c3c3ca; }
+    .bootcamp-case .block-text { color: #c3c3ca; }
+    .bootcamp-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 1rem; margin: 1rem 0 1.4rem; }
+    .bootcamp-metrics div { display: flex; flex-direction: column; background: #252529; padding: 1rem; border-radius: .7rem; }
+    .bootcamp-metrics dt { color: #d6d6dc; }
+    .bootcamp-metrics dd { order: -1; color: #90c9ff; font-weight: 650; font-size: 2rem; }
+    .bootcamp-case blockquote { border-left: 3px solid #90c9ff; padding-left: 1rem; margin: 1rem 0; }
+    .bootcamp-case blockquote p { font-size: 1.1rem; }
+    .bootcamp-case blockquote cite { display: block; margin-top: .65rem; font-style: normal; color: #c3c3ca; }
+    .bootcamp-case details { padding: 1rem 0; border-block: 1px solid var(--border-color); }
+    .bootcamp-case summary { color: #90c9ff; cursor: pointer; font-weight: 600; }
+    .bootcamp-case ol { padding-left: 1.5rem; color: #d6d6dc; }
+    .bootcamp-case ol li { margin-top: .8rem; }
+    @media (min-width: 801px) { .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  </style>
+</head>
 <body>
-<header class="academy-masthead">
-  <div class="masthead-inner">
-    <a class="masthead-brand" href="#home"><b aria-hidden="true">◈</b> SaaS Fieldwork</a>
-    <nav aria-label="Academy landing page"><a href="#catalog">Course catalog</a><a href="#events">Events</a><a href="admin.html">Admin</a></nav>
-  </div>
-</header>
-<aside><a class="logo" href="#home"><b aria-hidden="true">◈</b><span>SaaS Fieldwork</span></a><nav aria-label="Academy"><a href="#home">▦ &nbsp; Academy home</a><a href="#catalog">▤ &nbsp; Course catalog</a><a href="#events">▧ &nbsp; Events</a><a href="#learning">◷ &nbsp; My learning</a><a href="#scorm">▣ &nbsp; SCORM player</a><a href="#credentials">☆ &nbsp; Badges & certificates</a></nav><a class="profile" href="#learning"><b aria-hidden="true">TL</b><span>Technical Learner<small>Portfolio workspace</small></span></a></aside>
-<main><header><span>Learning workspace</span><div class="workspace-actions"><button data-chat>✦ &nbsp; Ask Academy</button><div class="academy-mode-switch" role="group" aria-label="Academy mode"><a href="#learning" aria-current="true">Learner</a><a href="admin.html">Admin</a></div></div></header><div id="view"></div></main>
-<button class="bubble" data-chat aria-label="Open Academy chatbot">✦</button>
-<dialog id="chat"><div class="chathead"><strong>✦ &nbsp; Academy Assistant</strong><button id="close" aria-label="Close chat">×</button></div><div id="messages" aria-live="polite"><p>Hi! I can help you find a course, explain a lesson, or check your progress.</p></div><div class="suggestions"><button data-prompt="What should I learn first?">Where to start</button><button data-prompt="Show my progress">My progress</button></div><form id="ask"><input aria-label="Message" placeholder="Ask about the academy…" required maxlength="500"><button>Send</button></form></dialog>
-<script src="vendor/fflate.js"></script><script src="integrations/packages.js"></script><script src="integrations/progress.js"></script><script src="integrations/content.js"></script><script src="integrations/paths.js"></script><script src="scorm.js"></script><script src="landing.js?v=industrial-ai-essentials-1"></script><script src="capstones.js"></script><script src="academy-learning.js?v=industrial-ai-essentials-1"></script><script src="app.js?v=industrial-ai-essentials-1"></script></body></html>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-content">
+      <div class="logo">Akshay Chougule</div>
+      <div class="nav-links">
+        <a href="#projects">Work</a>
+        <a href="#learning-lab">Learning Lab</a>
+        <a href="#profile">About</a>
+        
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="about">
+    <div class="container">
+      <span class="hero-pretitle">Academy Engineer & Instructional Designer</span>
+      <h1>I build hands-on learning for <span class="gradient">SaaS and data platforms.</span></h1>
+      <p class="hero-bio">
+        I’m Akshay Chougule, an Academy Engineer at Cognite. I design customer onboarding, technical courses, and labs that help engineers work with APIs, data models, and industrial workflows.
+      </p>
+      
+      <div class="hero-contacts">
+        <span>Bengaluru, India</span>
+        <span>•</span>
+        <span><a href="mailto:akshaychougule581@gmail.com">akshaychougule581@gmail.com</a></span>
+        
+      </div>
+      
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">Explore Case Studies</a><a href="resume.html" class="btn-secondary">View résumé</a>
+        
+      </div>
+
+      <div class="tech-stack-banner">
+        <span class="tech-label">Core Stack & AI Tools</span>
+        <span class="tech-pill highlight-pill">Articulate 360</span>
+        <span class="tech-pill highlight-pill">Camtasia</span>
+        <span class="tech-pill highlight-pill">Anthropic Claude</span>
+        <span class="tech-pill highlight-pill">Google Gemini</span>
+        <span class="tech-pill highlight-pill">Synthesia AI</span>
+        <span class="tech-pill highlight-pill">GitHub</span>
+        <span class="tech-pill highlight-pill">Python</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="container section-header"><h2 class="section-title">Areas of expertise</h2><p class="section-subtitle">Technical enablement, learning architecture, hands-on assessment and customer education.</p></section>
+
+  <main class="container" id="projects">
+    <div class="section-header">
+      <h2 class="section-title">Featured work</h2>
+      <p class="section-subtitle">See what I built, how I designed it, and what learners do with it.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="card-visual flow-card"><ol class="visual-flow blue"><li>Learn</li><li>Practice</li><li>Validate</li></ol></div>
+        <div class="card-copy">
+          <p class="meta-label">Instructor-led technical training</p>
+          <h3><a href="#cdf-bootcamp">Cognite Data Fusion Bootcamp</a></h3>
+          <p>I deliver hands-on technical training for enterprise learners.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="card-visual flow-card"><ol class="visual-flow"><li>API fundamentals</li><li>Integration</li><li>Reliability</li></ol></div>
+        <div class="card-copy">
+          <p class="meta-label">Academy design · Independent project</p>
+          <h3><a href="#saas-fieldwork">SaaS Fieldwork</a></h3>
+          <p>An independent technical academy with three progressive learning samples and a synthetic analytics dashboard.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="card-visual flow-card"><ol class="visual-flow blue" role="list"><li>Platform concepts</li><li>Ingestion</li><li>Contextualization</li></ol></div>
+        <div class="card-copy">
+          <p class="meta-label">Customer onboarding</p>
+          <h3><a href="#tab1" data-case-link>Industrial Data Platform Essentials</a></h3>
+          <p>Learning design that progresses from data concepts to guided practice.</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="card-visual flow-card"><ol class="visual-flow amber" role="list"><li>Entra ID</li><li>GraphQL</li><li>Power BI</li></ol></div>
+        <div class="card-copy">
+          <p class="meta-label">API and BI enablement</p>
+          <h3><a href="#tab3" data-case-link>API and BI Integration</a></h3>
+          <p>Generalized experience designing learning for authentication, data queries and reporting.</p>
+        </div>
+      </article>
+    </div>
+
+    <article class="cs-main bootcamp-case" id="cdf-bootcamp"><h3 class="cs-title">Technical bootcamp delivery</h3><p class="cs-desc">I facilitate technical learning for enterprise engineers, support troubleshooting and collaborate with subject matter experts. Customer identities, photographs and internal feedback are omitted.</p></article>
+
+    <article class="cs-main fieldwork-case" id="saas-fieldwork" aria-labelledby="fieldwork-title">
+      <h3 class="cs-title" id="fieldwork-title">SaaS Fieldwork</h3>
+      <p class="cs-desc">An independent technical academy using fictional support-ticket scenarios to teach API integration and reliability.</p><div class="meta-grid"><div><div class="meta-label">Curriculum</div><div class="meta-value">3 progressive levels</div></div><div><div class="meta-label">Practice</div><div class="meta-value">Interactive simulations</div></div><div><div class="meta-label">Audience</div><div class="meta-value">Technical learners</div></div><div><div class="meta-label">Delivery</div><div class="meta-value">Browser-based labs</div></div></div><div class="content-grid"><div><h4 class="block-title">Instructional design</h4><p class="block-text">Concepts, worked examples, guided practice and independent decisions build progressively toward a reliability capstone.</p></div><div><h4 class="block-title">Learning effectiveness</h4><p class="block-text">An illustrative analytics dashboard demonstrates assessment gain and independent task success using synthetic data.</p><a href="academy/analytics.html">Explore analytics →</a></div></div><div class="feature-grid"><article class="feature-card"><div class="card-copy"><p class="meta-label">beginner</p><h3><a href="academy/beginner.html">API Fundamentals</a></h3><p>HTTP · permissions</p></div></article><article class="feature-card"><div class="card-copy"><p class="meta-label">intermediate</p><h3><a href="academy/intermediate.html">Data Integration</a></h3><p>Pagination · validation</p></div></article><article class="feature-card"><div class="card-copy"><p class="meta-label">advanced</p><h3><a href="academy/advanced.html">Reliability Capstone</a></h3><p>Diagnosis · recovery</p></div></article></div><section class="artifact-box" aria-labelledby="fieldwork-sample-title">
+        <div class="artifact-header"><span>Interactive sample</span><span>API pagination</span></div>
+        <h4 class="block-title" id="fieldwork-sample-title">Collect every active customer</h4>
+        <p>Page one contains two records and a <code>next_cursor</code>. Fetch the next page to find the remaining record and check whether the export is complete.</p>
+        <pre class="fieldwork-console"><code id="fieldwork-response">GET /v1/customers?status=active
+{
+  "data": [{"id":"cus_101"},{"id":"cus_103"}],
+  "next_cursor": "relay-2"
+}</code></pre>
+        <p class="fieldwork-status" id="fieldwork-status" role="status">Page 1 · 2 unique records collected.</p>
+        <div class="fieldwork-actions">
+          <button type="button" class="btn-primary" id="fieldwork-next">Fetch next page</button>
+          <button type="button" class="btn-secondary" id="fieldwork-reset" disabled>Reset sample</button>
+        </div>
+      </section>
+
+      <div class="fieldwork-actions">
+        <a class="btn-secondary" id="fieldwork-open" href="saas-fieldwork/index.html" target="_blank" rel="noopener" aria-label="Open Academy in a new window">Open SaaS Fieldwork</a>
+      </div>
+    </article>
+
+    <section class="more-work" id="case-studies" aria-labelledby="more-work-title">
+      <h2 id="more-work-title">Browse case studies by capability</h2>
+      <div class="tabs-container">
+      <div class="tabs-header" aria-label="Choose a case study">
+        <button type="button" class="tab-btn active" data-case="tab1" aria-controls="tab1" aria-pressed="true">Platform Onboarding</button>
+        <button type="button" class="tab-btn" data-case="tab2" aria-controls="tab2" aria-pressed="false">Data Modeling & Agents</button>
+        <button type="button" class="tab-btn" data-case="tab3" aria-controls="tab3" aria-pressed="false">API & BI Integration</button>
+        <button type="button" class="tab-btn" data-case="tab4" aria-controls="tab4" aria-pressed="false">Supply Chain Fundamentals</button>
+      </div>
+
+      <div id="tab1" class="tab-content active"><div class="cs-main"><h3 class="cs-title">Platform onboarding</h3><p class="cs-desc">Professional experience in technical learning design, guided practice and assessment. Proprietary course materials and implementation details are omitted.</p></div></div>
+<div id="tab2" class="tab-content"><div class="cs-main"><h3 class="cs-title">Data modeling</h3><p class="cs-desc">Professional experience in technical learning design, guided practice and assessment. Proprietary course materials and implementation details are omitted.</p></div></div>
+<div id="tab3" class="tab-content"><div class="cs-main"><h3 class="cs-title">API and BI integration</h3><p class="cs-desc">Professional experience in technical learning design, guided practice and assessment. Proprietary course materials and implementation details are omitted.</p></div></div>
+<div id="tab4" class="tab-content"><div class="cs-main"><h3 class="cs-title">Supply chain fundamentals</h3><p class="cs-desc">Professional experience in technical learning design, guided practice and assessment. Proprietary course materials and implementation details are omitted.</p></div></div></div></section>
+<section class="profile-section" id="learning-lab" aria-labelledby="lab-title">
+      <div>
+        <p class="meta-label">Personal project · Private prototype</p>
+        <h2 id="lab-title">SaaS Learning Lab</h2>
+        <p>I built a separate learning lab to explore how SaaS products work, earn revenue, and retain customers. It combines a concept map, short scenarios, knowledge checks, and progress tracking.</p>
+      </div>
+      <figure class="case-flow">
+        <ol class="visual-flow blue" role="list"><li>Learn the concept</li><li>Decide in a scenario</li><li>Check understanding</li></ol>
+        <figcaption>The lesson pattern I used to turn SaaS fundamentals into practice.</figcaption>
+      </figure>
+    </section>
+
+    <section class="profile-section" id="profile" aria-labelledby="profile-title">
+      <div>
+        <h2 id="profile-title">About me</h2>
+        <p>I bring eight years of experience across technical enablement and instructional design. At Cognite Academy, I work with product managers and engineers to validate labs and keep training current. Previously, I built training and onboarding at Greenway Health, Livspace, and upGrad.</p>
+        <div class="fieldwork-actions">
+          
+          <a class="btn-secondary" href="mailto:akshaychougule581@gmail.com">Email me</a>
+          <a class="btn-secondary" href="https://www.linkedin.com/in/chouguleakshay/">LinkedIn</a>
+        </div>
+      </div>
+      <div>
+        <h3>Tools and certifications</h3>
+        <p>Articulate Rise 360, Storyline 360, Camtasia, Audiate, Skilljar, LearnWorlds, and SCORM 1.2.</p>
+        <p>Certified Cognite Data Fusion Bootcamp Instructor, CDF Fundamentals with Data Modeling, and TechSmith Camtasia Certified.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="bold">Akshay Chougule</p>
+      <p>Technical Enablement & Instructional Design Portfolio</p><p>Independent portfolio; employer references describe professional experience and do not imply endorsement. Demonstrations are illustrative.</p>
+    </div>
+  </footer>
+
+  <dialog class="screenshot-dialog" aria-label="Enlarged image">
+    <form class="screenshot-frame" method="dialog">
+      <button class="screenshot-dismiss" autofocus>Close</button>
+      <button class="screenshot-image-button" aria-label="Close enlarged image"></button>
+    </form>
+  </dialog>
+
+  <script>
+    const screenshotDialog = document.querySelector('.screenshot-dialog');
+    const screenshotImageButton = screenshotDialog.querySelector('.screenshot-image-button');
+    let screenshotTrigger;
+
+    if (typeof screenshotDialog.showModal === 'function') {
+      document.querySelectorAll('.artifact-gallery a').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          screenshotTrigger = link;
+          const image = new Image();
+          image.src = link.href;
+          image.alt = link.querySelector('img').alt;
+          screenshotImageButton.replaceChildren(image);
+          screenshotDialog.showModal();
+        });
+      });
+      screenshotDialog.addEventListener('click', event => {
+        if (event.target === screenshotDialog) screenshotDialog.close();
+      });
+      screenshotDialog.addEventListener('close', () => screenshotTrigger?.focus({preventScroll: true}));
+    }
+
+    document.getElementById('fieldwork-open').addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      // A popup request asks the browser for a window. Keep the link's default as a fallback.
+      const academyWindow = window.open('about:blank', '_blank', 'popup,width=1200,height=850');
+      if (!academyWindow) return;
+
+      academyWindow.opener = null;
+      academyWindow.location.replace(event.currentTarget.href);
+      event.preventDefault();
+    });
+
+    const fieldworkResponse = document.getElementById('fieldwork-response');
+    const fieldworkFirstPage = fieldworkResponse.textContent;
+    const fieldworkStatus = document.getElementById('fieldwork-status');
+    const fieldworkNext = document.getElementById('fieldwork-next');
+    const fieldworkReset = document.getElementById('fieldwork-reset');
+
+    fieldworkNext.addEventListener('click', () => {
+      fieldworkResponse.textContent = 'GET /v1/customers?status=active&cursor=relay-2\n' +
+        JSON.stringify({data:[{id:'cus_104'}],next_cursor:null}, null, 2);
+      fieldworkStatus.textContent = 'Export complete · 3 unique active customers collected across 2 pages.';
+      fieldworkNext.disabled = true;
+      fieldworkReset.disabled = false;
+      fieldworkReset.focus();
+    });
+
+    fieldworkReset.addEventListener('click', () => {
+      fieldworkResponse.textContent = fieldworkFirstPage;
+      fieldworkStatus.textContent = 'Page 1 · 2 unique records collected.';
+      fieldworkNext.disabled = false;
+      fieldworkReset.disabled = true;
+      fieldworkNext.focus();
+    });
+
+    function showCase(tabId) {
+      const panel = document.getElementById(tabId);
+      if (!panel?.classList.contains('tab-content')) return;
+      document.querySelectorAll('.tab-content').forEach(item => {
+        item.classList.toggle('active', item === panel);
+      });
+      document.querySelectorAll('[data-case]').forEach(button => {
+        const selected = button.dataset.case === tabId;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    }
+
+    document.querySelectorAll('[data-case]').forEach(button => {
+      button.addEventListener('click', () => showCase(button.dataset.case));
+    });
+
+    document.querySelectorAll('[data-case-link]').forEach(link => {
+      link.addEventListener('click', () => showCase(link.hash.slice(1)));
+    });
+
+    function showCaseFromHash() {
+      showCase(window.location.hash.slice(1));
+    }
+    window.addEventListener('hashchange', showCaseFromHash);
+    showCaseFromHash();
+  </script>
+</body>
+</html>
